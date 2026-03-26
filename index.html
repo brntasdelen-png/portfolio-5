@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Morgan — Designer & Developer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <!-- Minimal fixed top strip: logo · status · indexed links -->
+  <nav class="nav" id="nav">
+    <a href="#home" class="nav__logo">AM<span class="accent">.</span></a>
+
+    <div class="nav__status">
+      <span class="nav__status-dot"></span>
+      <span>Available 2026</span>
+    </div>
+
+    <ul class="nav__index">
+      <li><a href="#work"    class="nav__link"><em>01</em> Work</a></li>
+      <li><a href="#about"   class="nav__link"><em>02</em> About</a></li>
+      <li><a href="#contact" class="nav__link"><em>03</em> Contact</a></li>
+    </ul>
+
+    <button class="nav__burger" id="burger" aria-label="Open menu" style="display:none">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ===================== HAMBURGER (fixed left) ===================== -->
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span class="hamburger__bar"></span>
+    <span class="hamburger__bar hamburger__bar--short"></span>
+    <span class="hamburger__bar"></span>
+  </button>
+
+  <!-- ===================== FULL-SCREEN NAV OVERLAY ===================== -->
+  <div class="fullnav" id="fullnav" aria-hidden="true">
+    <div class="fullnav__bg" aria-hidden="true"></div>
+    <div class="fullnav__inner">
+
+      <div class="fullnav__head">
+        <a href="#home" class="fullnav__logo" id="fullnavLogo">AM<span>.</span></a>
+      </div>
+
+      <nav class="fullnav__nav" role="navigation" aria-label="Full navigation">
+        <a href="#work"    class="fullnav__link">
+          <span class="fullnav__num">01</span>
+          <span class="fullnav__text">Work</span>
+        </a>
+        <a href="#about"   class="fullnav__link">
+          <span class="fullnav__num">02</span>
+          <span class="fullnav__text">About</span>
+        </a>
+        <a href="#contact" class="fullnav__link">
+          <span class="fullnav__num">03</span>
+          <span class="fullnav__text">Contact</span>
+        </a>
+      </nav>
+
+      <footer class="fullnav__footer">
+        <a href="mailto:hello@alexmorgan.dev" class="fullnav__email">hello@alexmorgan.dev</a>
+        <div class="fullnav__meta">
+          <span>Berlin — Germany</span>
+          <span class="fullnav__avail"><span class="fullnav__dot"></span>Available 2026</span>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ===================== 01 · HERO ===================== -->
+  <section class="hero" id="home">
+
+    <div class="hero__topline">
+      <span class="hero__role" id="roleText">Freelance Designer</span>
+      <span class="hero__location">Berlin — Germany</span>
+    </div>
+
+    <div class="hero__name" aria-label="Alex Morgan">
+      <div class="hero__name-row">
+        <span class="hero__word hero__word--solid">ALEX</span>
+      </div>
+      <div class="hero__name-row hero__name-row--2">
+        <span class="hero__word hero__word--outline">MOR</span>
+        <span class="hero__word hero__word--accent">GAN</span>
+      </div>
+    </div>
+
+    <div class="hero__bottom">
+      <div class="hero__bio-snippet">
+        <p>I turn complex ideas into interfaces<br />people actually enjoy using.</p>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-target="48">0</span>
+          <span class="hero__stat-label">Projects</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-target="32">0</span>
+          <span class="hero__stat-label">Clients</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-target="5">0</span>
+          <span class="hero__stat-label">Years</span>
+        </div>
+      </div>
+      <div class="hero__cta">
+        <a href="#work" class="cta-btn cta-btn--primary">
+          <span>View Work</span>
+          <div class="cta-btn__arrow">→</div>
+        </a>
+        <a href="#contact" class="cta-btn cta-btn--ghost">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 · WORK ===================== -->
+  <section class="work" id="work">
+
+    <div class="work__head">
+      <div class="work__head-left">
+        <span class="label-tag">Selected Work</span>
+        <h2 class="work__title">Projects<br /><em>that matter</em></h2>
+      </div>
+      <div class="work__head-right">
+        <span class="work__count"><strong id="visibleCount">06</strong> projects</span>
+        <div class="work__filters">
+          <button class="wf-btn active" data-filter="all">All</button>
+          <button class="wf-btn" data-filter="web">Web</button>
+          <button class="wf-btn" data-filter="branding">Brand</button>
+          <button class="wf-btn" data-filter="app">App</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal scroll track -->
+    <div class="work__track-wrap">
+      <div class="work__track" id="workTrack">
+
+        <!-- ── W1 · Lumina ── -->
+        <article class="wcard" data-category="web" data-project="01">
+          <div class="wcard__num">01</div>
+          <div class="wcard__screen">
+            <div class="mockup mockup--browser">
+              <div class="mockup__bar">
+                <span class="mockup__dot" style="background:#ff5f57"></span>
+                <span class="mockup__dot" style="background:#febc2e"></span>
+                <span class="mockup__dot" style="background:#28c840"></span>
+                <div class="mockup__url">lumina.app/dashboard</div>
+              </div>
+              <div class="mockup__screen mockup__screen--lumina">
+                <div class="ls__sidebar"><div class="ls__logo-mark"></div><div class="ls__nav-item ls__nav-item--active"></div><div class="ls__nav-item"></div><div class="ls__nav-item"></div><div class="ls__nav-item"></div></div>
+                <div class="ls__main">
+                  <div class="ls__topbar"><div class="ls__topbar-title"></div><div class="ls__topbar-actions"><div class="ls__btn"></div><div class="ls__avatar"></div></div></div>
+                  <div class="ls__kpi-row"><div class="ls__kpi ls__kpi--1"><div class="ls__kpi-val"></div><div class="ls__kpi-label"></div></div><div class="ls__kpi ls__kpi--2"><div class="ls__kpi-val"></div><div class="ls__kpi-label"></div></div><div class="ls__kpi ls__kpi--3"><div class="ls__kpi-val"></div><div class="ls__kpi-label"></div></div></div>
+                  <div class="ls__chart"><div class="ls__chart-header"><div class="ls__chart-title"></div><div class="ls__chart-legend"></div></div><div class="ls__chart-body"><svg viewBox="0 0 260 80" preserveAspectRatio="none"><defs><linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c6bff" stop-opacity=".5"/><stop offset="100%" stop-color="#7c6bff" stop-opacity="0"/></linearGradient></defs><path d="M0 70 C30 60,50 30,80 25 C110 20,130 45,160 35 C190 25,220 10,260 15 L260 80 Z" fill="url(#cg1)"/><path d="M0 70 C30 60,50 30,80 25 C110 20,130 45,160 35 C190 25,220 10,260 15" fill="none" stroke="#7c6bff" stroke-width="2"/></svg></div></div>
+                  <div class="ls__table"><div class="ls__row"></div><div class="ls__row"></div><div class="ls__row"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wcard__info">
+            <div class="wcard__meta">
+              <span class="wcard__cat">Web Design</span>
+              <div class="wcard__pills"><span>Figma</span><span>React</span><span>D3.js</span></div>
+            </div>
+            <h3 class="wcard__title">Lumina SaaS Platform</h3>
+            <p class="wcard__desc">End-to-end dashboard design for a cloud analytics platform used by 12,000+ teams. Boosted retention 340%.</p>
+            <div class="wcard__results">
+              <span>+340% retention</span><span>4.9★ rating</span>
+            </div>
+            <a href="#" class="wcard__link">View case study <span>↗</span></a>
+          </div>
+        </article>
+
+        <!-- ── W2 · Bloom ── -->
+        <article class="wcard" data-category="branding" data-project="02">
+          <div class="wcard__num">02</div>
+          <div class="wcard__screen wcard__screen--brand">
+            <div class="mockup mockup--branding mockup--bloom">
+              <div class="bloom__bg"><div class="bloom__circle bloom__circle--1"></div><div class="bloom__circle bloom__circle--2"></div><div class="bloom__circle bloom__circle--3"></div></div>
+              <div class="bloom__logo"><svg viewBox="0 0 80 80" width="64" height="64"><circle cx="40" cy="24" r="14" fill="#f9a8d4" opacity=".9"/><circle cx="24" cy="52" r="14" fill="#ec4899" opacity=".85"/><circle cx="56" cy="52" r="14" fill="#fce7f3" opacity=".9"/><circle cx="40" cy="40" r="10" fill="#fff" opacity=".95"/></svg><div class="bloom__wordmark">bloom</div></div>
+              <div class="bloom__swatches"><div class="bloom__swatch" style="background:#ec4899"></div><div class="bloom__swatch" style="background:#f9a8d4"></div><div class="bloom__swatch" style="background:#fce7f3"></div><div class="bloom__swatch" style="background:#1a1a2e"></div></div>
+              <div class="bloom__type"><span class="bloom__type-head">Aa</span><span class="bloom__type-sub">Playfair Display</span></div>
+            </div>
+          </div>
+          <div class="wcard__info">
+            <div class="wcard__meta"><span class="wcard__cat">Branding</span><div class="wcard__pills"><span>Identity</span><span>Packaging</span><span>Guidelines</span></div></div>
+            <h3 class="wcard__title">Bloom Cosmetics Brand</h3>
+            <p class="wcard__desc">Complete brand identity — logo, typography, packaging, and 60-page guidelines for a sustainable beauty startup.</p>
+            <div class="wcard__results"><span>2× Awwwards SOTD</span><span>$2M seed raised</span></div>
+            <a href="#" class="wcard__link">View case study <span>↗</span></a>
+          </div>
+        </article>
+
+        <!-- ── W3 · Fintrack ── -->
+        <article class="wcard" data-category="app" data-project="03">
+          <div class="wcard__num">03</div>
+          <div class="wcard__screen">
+            <div class="mockup mockup--phone">
+              <div class="phone__shell">
+                <div class="phone__notch"></div>
+                <div class="phone__screen">
+                  <div class="ft__header"><div class="ft__greeting"></div><div class="ft__avatar"></div></div>
+                  <div class="ft__balance-card"><div class="ft__bal-label"></div><div class="ft__bal-amount"></div><div class="ft__bal-change"></div></div>
+                  <div class="ft__spark"><svg viewBox="0 0 120 32" preserveAspectRatio="none"><defs><linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4facfe" stop-opacity=".4"/><stop offset="100%" stop-color="#4facfe" stop-opacity="0"/></linearGradient></defs><path d="M0 28 C15 24,25 10,40 12 C55 14,65 22,80 18 C95 14,110 6,120 8 L120 32 Z" fill="url(#sg1)"/><path d="M0 28 C15 24,25 10,40 12 C55 14,65 22,80 18 C95 14,110 6,120 8" fill="none" stroke="#4facfe" stroke-width="1.5"/></svg></div>
+                  <div class="ft__txn-list"><div class="ft__txn"><div class="ft__txn-icon" style="background:rgba(79,172,254,.2)"></div><div class="ft__txn-info"><div class="ft__txn-name"></div><div class="ft__txn-date"></div></div><div class="ft__txn-amt ft__txn-amt--neg"></div></div><div class="ft__txn"><div class="ft__txn-icon" style="background:rgba(76,222,128,.2)"></div><div class="ft__txn-info"><div class="ft__txn-name"></div><div class="ft__txn-date"></div></div><div class="ft__txn-amt ft__txn-amt--pos"></div></div><div class="ft__txn"><div class="ft__txn-icon" style="background:rgba(245,158,11,.2)"></div><div class="ft__txn-info"><div class="ft__txn-name"></div><div class="ft__txn-date"></div></div><div class="ft__txn-amt ft__txn-amt--neg"></div></div></div>
+                  <div class="ft__tabbar"><div class="ft__tab ft__tab--active"></div><div class="ft__tab"></div><div class="ft__tab"></div><div class="ft__tab"></div></div>
+                </div>
+              </div>
+              <div class="phone__shell phone__shell--back"><div class="phone__notch"></div><div class="phone__screen phone__screen--dark"><div class="ft__donut-wrap"><svg viewBox="0 0 80 80" width="60" height="60"><circle cx="40" cy="40" r="30" fill="none" stroke="#1a1a2e" stroke-width="12"/><circle cx="40" cy="40" r="30" fill="none" stroke="#4facfe" stroke-width="12" stroke-dasharray="75 115" stroke-dashoffset="-10" stroke-linecap="round"/><circle cx="40" cy="40" r="30" fill="none" stroke="#4cde80" stroke-width="12" stroke-dasharray="40 150" stroke-dashoffset="-95" stroke-linecap="round"/></svg></div></div></div>
+            </div>
+          </div>
+          <div class="wcard__info">
+            <div class="wcard__meta"><span class="wcard__cat">App</span><div class="wcard__pills"><span>iOS</span><span>Android</span><span>Swift UI</span></div></div>
+            <h3 class="wcard__title">Fintrack Mobile App</h3>
+            <p class="wcard__desc">Finance tracker with smart budgeting, real-time notifications, and intuitive data visualisation. 180K+ downloads.</p>
+            <div class="wcard__results"><span>180K+ downloads</span><span>4.8★ Play Store</span></div>
+            <a href="#" class="wcard__link">View case study <span>↗</span></a>
+          </div>
+        </article>
+
+        <!-- ── W4 · EcoMart ── -->
+        <article class="wcard" data-category="web" data-project="04">
+          <div class="wcard__num">04</div>
+          <div class="wcard__screen">
+            <div class="mockup mockup--browser">
+              <div class="mockup__bar"><span class="mockup__dot" style="background:#ff5f57"></span><span class="mockup__dot" style="background:#febc2e"></span><span class="mockup__dot" style="background:#28c840"></span><div class="mockup__url">ecomart.store</div></div>
+              <div class="mockup__screen mockup__screen--eco">
+                <div class="eco__nav"><div class="eco__nav-logo"></div><div class="eco__nav-links"><div></div><div></div><div></div></div><div class="eco__nav-cart"></div></div>
+                <div class="eco__hero"><div class="eco__hero-text"><div class="eco__hero-tag"></div><div class="eco__hero-h"></div><div class="eco__hero-sub"></div><div class="eco__hero-btn"></div></div><div class="eco__hero-img"><svg viewBox="0 0 80 80" width="60" height="60"><circle cx="40" cy="40" r="36" fill="rgba(67,233,123,.15)"/><circle cx="40" cy="40" r="24" fill="rgba(67,233,123,.25)"/><text x="40" y="46" text-anchor="middle" font-size="22" fill="#43e97b">🌿</text></svg></div></div>
+                <div class="eco__products"><div class="eco__prod"><div class="eco__prod-img eco__prod-img--1"></div><div class="eco__prod-info"><div></div><div></div></div></div><div class="eco__prod"><div class="eco__prod-img eco__prod-img--2"></div><div class="eco__prod-info"><div></div><div></div></div></div><div class="eco__prod"><div class="eco__prod-img eco__prod-img--3"></div><div class="eco__prod-info"><div></div><div></div></div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="wcard__info">
+            <div class="wcard__meta"><span class="wcard__cat">Web</span><div class="wcard__pills"><span>Shopify</span><span>Liquid</span><span>GSAP</span></div></div>
+            <h3 class="wcard__title">EcoMart E-Commerce</h3>
+            <p class="wcard__desc">Custom Shopify theme for an eco-friendly lifestyle brand. Conversion-focused design with sustainability storytelling.</p>
+            <div class="wcard__results"><span>+218% conversion</span><span>$1.4M year-1</span></div>
+            <a href="#" class="wcard__link">View case study <span>↗</span></a>
+          </div>
+        </article>
+
+        <!-- ── W5 · Nova ── -->
+        <article class="wcard" data-category="branding" data-project="05">
+          <div class="wcard__num">05</div>
+          <div class="wcard__screen wcard__screen--brand">
+            <div class="mockup mockup--branding mockup--nova">
+              <div class="nova__bg"><div class="nova__line nova__line--1"></div><div class="nova__line nova__line--2"></div><div class="nova__line nova__line--3"></div></div>
+              <div class="nova__logo"><svg viewBox="0 0 80 80" width="56" height="56"><polygon points="40,6 74,60 6,60" fill="none" stroke="#fa709a" stroke-width="3" stroke-linejoin="round"/><polygon points="40,20 62,56 18,56" fill="rgba(250,112,154,.2)"/><circle cx="40" cy="40" r="6" fill="#fee140"/></svg><div class="nova__wordmark">NOVA</div><div class="nova__tagline">Creative Agency</div></div>
+              <div class="nova__swatches"><div class="nova__swatch" style="background:#fa709a"></div><div class="nova__swatch" style="background:#fee140"></div><div class="nova__swatch" style="background:#1a0a2e"></div><div class="nova__swatch" style="background:#f8f8f8"></div></div>
+            </div>
+          </div>
+          <div class="wcard__info">
+            <div class="wcard__meta"><span class="wcard__cat">Branding</span><div class="wcard__pills"><span>Logo</span><span>Motion</span><span>Print</span></div></div>
+            <h3 class="wcard__title">Nova Agency Identity</h3>
+            <p class="wcard__desc">Bold brand identity — logo, palette, motion guidelines, and brand book for a creative agency in 3 markets.</p>
+            <div class="wcard__results"><span>Cannes Lions shortlist</span><span>3× markets</span></div>
+            <a href="#" class="wcard__link">View case study <span>↗</span></a>
+          </div>
+        </article>
+
+        <!-- ── W6 · Pulse ── -->
+        <article class="wcard" data-category="app" data-project="06">
+          <div class="wcard__num">06</div>
+          <div class="wcard__screen">
+            <div class="mockup mockup--phone">
+              <div class="phone__shell">
+                <div class="phone__notch"></div>
+                <div class="phone__screen phone__screen--pulse">
+                  <div class="pu__header"><div class="pu__title"></div><div class="pu__streak"></div></div>
+                  <div class="pu__rings"><svg viewBox="0 0 100 100" width="90" height="90"><circle cx="50" cy="50" r="42" fill="none" stroke="#1a1a2e" stroke-width="8"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f43f5e" stroke-width="8" stroke-dasharray="188 76" stroke-linecap="round" stroke-dashoffset="66" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="32" fill="none" stroke="#1a1a2e" stroke-width="7"/><circle cx="50" cy="50" r="32" fill="none" stroke="#fb923c" stroke-width="7" stroke-dasharray="140 61" stroke-linecap="round" stroke-dashoffset="50" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="22" fill="none" stroke="#1a1a2e" stroke-width="6"/><circle cx="50" cy="50" r="22" fill="none" stroke="#4ade80" stroke-width="6" stroke-dasharray="90 48" stroke-linecap="round" stroke-dashoffset="34" transform="rotate(-90 50 50)"/></svg></div>
+                  <div class="pu__workouts"><div class="pu__workout pu__workout--1"><div class="pu__w-icon"></div><div class="pu__w-info"><div></div><div></div></div><div class="pu__w-stat"></div></div><div class="pu__workout pu__workout--2"><div class="pu__w-icon"></div><div class="pu__w-info"><div></div><div></div></div><div class="pu__w-stat"></div></div></div>
+                  <div class="ft__tabbar"><div class="ft__tab ft__tab--active"></div><div class="ft__tab"></div><div class="ft__tab"></div><div class="ft__tab"></div></div>
+                </div>
+              </div>
+              <div class="phone__shell phone__shell--back"><div class="phone__notch"></div><div class="phone__screen phone__screen--dark"><div class="pu__bar-chart"><svg viewBox="0 0 80 50" preserveAspectRatio="xMidYMid meet"><rect x="4" y="30" width="8" height="20" rx="2" fill="rgba(244,63,94,.5)"/><rect x="16" y="18" width="8" height="32" rx="2" fill="rgba(244,63,94,.7)"/><rect x="28" y="10" width="8" height="40" rx="2" fill="#f43f5e"/><rect x="40" y="22" width="8" height="28" rx="2" fill="rgba(244,63,94,.6)"/><rect x="52" y="14" width="8" height="36" rx="2" fill="rgba(244,63,94,.8)"/><rect x="64" y="26" width="8" height="24" rx="2" fill="rgba(244,63,94,.5)"/></svg></div></div></div>
+            </div>
+          </div>
+          <div class="wcard__info">
+            <div class="wcard__meta"><span class="wcard__cat">App</span><div class="wcard__pills"><span>iOS</span><span>Android</span><span>HealthKit</span></div></div>
+            <h3 class="wcard__title">Pulse Fitness App</h3>
+            <p class="wcard__desc">Workout planning and progress tracking for iOS & Android with HealthKit + Wear OS integration. 320K+ users.</p>
+            <div class="wcard__results"><span>320K+ active users</span><span>#2 Health chart</span></div>
+            <a href="#" class="wcard__link">View case study <span>↗</span></a>
+          </div>
+        </article>
+
+      </div><!-- /track -->
+    </div>
+
+    <!-- Track nav controls -->
+    <div class="work__controls">
+      <button class="work__arrow" id="workPrev" aria-label="Previous">←</button>
+      <div class="work__progress-wrap">
+        <div class="work__progress-bar" id="workProgress"></div>
+      </div>
+      <button class="work__arrow" id="workNext" aria-label="Next">→</button>
+      <span class="work__pos" id="workPos">01 / 06</span>
+    </div>
+
+  </section>
+
+  <!-- ===================== PROCESS BAND ===================== -->
+  <div class="process-band">
+    <div class="process-band__inner">
+      <div class="process-step">
+        <span class="process-step__num">01</span>
+        <h3 class="process-step__title">Discover</h3>
+        <p>Research · Strategy · Problem framing</p>
+      </div>
+      <div class="process-band__arrow">→</div>
+      <div class="process-step">
+        <span class="process-step__num">02</span>
+        <h3 class="process-step__title">Design</h3>
+        <p>Wireframes · Prototypes · UI systems</p>
+      </div>
+      <div class="process-band__arrow">→</div>
+      <div class="process-step">
+        <span class="process-step__num">03</span>
+        <h3 class="process-step__title">Deliver</h3>
+        <p>Code · QA · Launch · Iterate</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 03 · ABOUT ===================== -->
+  <!-- Intentional reversal: light paper-white background breaks the dark rhythm -->
+  <section class="about" id="about">
+
+    <div class="about__quote-band">
+      <blockquote class="about__manifesto">
+        <span class="about__manifesto-line">The best</span>
+        <span class="about__manifesto-line about__manifesto-line--em">interface</span>
+        <span class="about__manifesto-line">is the one</span>
+        <span class="about__manifesto-line">users never</span>
+        <span class="about__manifesto-line about__manifesto-line--outline">notice.</span>
+      </blockquote>
+    </div>
+
+    <!-- Info grid on light background -->
+    <div class="about__body">
+      <!-- Left: Portrait + credentials -->
+      <div class="about__portrait-col">
+        <div class="about__portrait-frame">
+          <svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg" aria-label="Alex Morgan">
+            <defs>
+              <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5c5a3"/><stop offset="100%" stop-color="#e8a882"/></linearGradient>
+              <linearGradient id="bgG" x1="0" y1="0" x2="100%" y2="100%"><stop offset="0%" stop-color="#c8ff00" stop-opacity=".15"/><stop offset="100%" stop-color="#c8ff00" stop-opacity="0"/></linearGradient>
+              <clipPath id="pc"><rect width="300" height="380" rx="4"/></clipPath>
+            </defs>
+            <g clip-path="url(#pc)">
+              <rect width="300" height="380" fill="#f0ede8"/>
+              <rect width="300" height="380" fill="url(#bgG)"/>
+              <ellipse cx="150" cy="420" rx="130" ry="100" fill="#7c6bff"/>
+              <rect x="128" y="250" width="44" height="60" rx="10" fill="url(#skinG)"/>
+              <ellipse cx="150" cy="205" rx="78" ry="88" fill="url(#skinG)"/>
+              <ellipse cx="78" cy="214" rx="12" ry="17" fill="#e8a882"/>
+              <ellipse cx="222" cy="214" rx="12" ry="17" fill="#e8a882"/>
+              <ellipse cx="150" cy="145" rx="84" ry="60" fill="#2d1b0e"/>
+              <ellipse cx="85" cy="188" rx="25" ry="44" fill="#2d1b0e"/>
+              <ellipse cx="215" cy="188" rx="25" ry="44" fill="#2d1b0e"/>
+              <ellipse cx="124" cy="208" rx="18" ry="12" fill="white"/>
+              <circle cx="128" cy="208" r="8" fill="#1a0e00"/>
+              <circle cx="131" cy="205" r="2.5" fill="white" opacity=".9"/>
+              <ellipse cx="176" cy="208" rx="18" ry="12" fill="white"/>
+              <circle cx="172" cy="208" r="8" fill="#1a0e00"/>
+              <circle cx="175" cy="205" r="2.5" fill="white" opacity=".9"/>
+              <path d="M110 192 Q124 182 138 188" stroke="#2d1b0e" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M162 188 Q176 182 190 192" stroke="#2d1b0e" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M143 222 Q150 230 157 222" stroke="#c4845a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M137 258 Q150 268 163 258 Q150 278 137 258Z" fill="#e07060" opacity=".7"/>
+              <ellipse cx="112" cy="232" rx="16" ry="10" fill="#f08080" opacity=".15"/>
+              <ellipse cx="188" cy="232" rx="16" ry="10" fill="#f08080" opacity=".15"/>
+            </g>
+          </svg>
+          <div class="about__portrait-badge">
+            <span class="portrait-badge__num">5+</span>
+            <span class="portrait-badge__text">years<br/>experience</span>
+          </div>
+        </div>
+        <div class="about__credentials">
+          <div class="cred-item"><span class="cred-item__num" data-target="48">0</span><span>Projects completed</span></div>
+          <div class="cred-item"><span class="cred-item__num" data-target="32">0</span><span>Happy clients</span></div>
+          <div class="cred-item"><span class="cred-item__num" data-target="100">0</span><span>% satisfaction</span></div>
+        </div>
+      </div>
+
+      <!-- Right: Bio + capabilities as numbered list -->
+      <div class="about__text-col">
+        <span class="label-tag label-tag--dark">About</span>
+        <h2 class="about__title">Design-led,<br /><em>developer-built.</em></h2>
+        <p class="about__bio">Hi — I'm Alex Morgan, a freelance UI/UX designer and front-end developer based in Berlin. I help startups and scale-ups turn complex problems into clean, intuitive digital products. My work lives at the intersection of craft and engineering.</p>
+        <p class="about__bio">I work primarily with early-stage founders and product teams who care deeply about the experience they ship — not just the feature list.</p>
+
+        <!-- Capabilities: a numbered list, not cards -->
+        <div class="about__caps">
+          <div class="about__cap">
+            <span class="about__cap-num">01</span>
+            <div>
+              <strong>UI/UX Design</strong>
+              <span>Figma · Design Systems · User Research</span>
+            </div>
+          </div>
+          <div class="about__cap">
+            <span class="about__cap-num">02</span>
+            <div>
+              <strong>Front-End Development</strong>
+              <span>React · Next.js · TypeScript · CSS Animation</span>
+            </div>
+          </div>
+          <div class="about__cap">
+            <span class="about__cap-num">03</span>
+            <div>
+              <strong>Branding & Identity</strong>
+              <span>Logo · Typography · Brand Guidelines</span>
+            </div>
+          </div>
+          <div class="about__cap">
+            <span class="about__cap-num">04</span>
+            <div>
+              <strong>Motion Design</strong>
+              <span>GSAP · Framer Motion · After Effects</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#" class="cta-btn cta-btn--dark">Download CV →</a>
+      </div>
+    </div>
+
+    <!-- Client logos strip (bottom of about section) -->
+    <div class="about__logos">
+      <span class="about__logos-label">Worked with</span>
+      <div class="about__logos-list">
+        <svg class="client-logo" viewBox="0 0 80 24" fill="currentColor" aria-label="Lumina"><text x="0" y="18" font-size="14" font-weight="700" font-family="Syne,sans-serif" letter-spacing="1">LUMINA</text></svg>
+        <svg class="client-logo" viewBox="0 0 60 24" fill="currentColor" aria-label="Bloom"><text x="0" y="18" font-size="14" font-weight="700" font-family="Syne,sans-serif" letter-spacing="1">BLOOM</text></svg>
+        <svg class="client-logo" viewBox="0 0 70 24" fill="currentColor" aria-label="Nova"><text x="0" y="18" font-size="14" font-weight="700" font-family="Syne,sans-serif" letter-spacing="2">NOVA</text></svg>
+        <svg class="client-logo" viewBox="0 0 90 24" fill="currentColor" aria-label="EcoMart"><text x="0" y="18" font-size="14" font-weight="700" font-family="Syne,sans-serif" letter-spacing="1">ECOMART</text></svg>
+        <svg class="client-logo" viewBox="0 0 70 24" fill="currentColor" aria-label="Pulse"><text x="0" y="18" font-size="14" font-weight="700" font-family="Syne,sans-serif" letter-spacing="1">PULSE</text></svg>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===================== TESTIMONIAL STRIP ===================== -->
+  <!-- Single scrollable horizontal row of quotes — not a standard card grid -->
+  <div class="quotes-strip">
+    <div class="quotes-inner">
+      <div class="quote-item">
+        <p>"Alex transformed our product. Retention jumped 340% in the first quarter after launch."</p>
+        <cite>— Sarah Chen, CPO at Lumina</cite>
+      </div>
+      <div class="quote-sep" aria-hidden="true">"</div>
+      <div class="quote-item">
+        <p>"Working with Alex felt like having a co-founder with design superpowers. Truly exceptional."</p>
+        <cite>— Maya Patel, Founder of Bloom Cosmetics</cite>
+      </div>
+      <div class="quote-sep" aria-hidden="true">"</div>
+      <div class="quote-item">
+        <p>"Best design partner we've ever worked with. Incredible attention to detail — full stop."</p>
+        <cite>— Jonas Weber, CTO at Fintrack</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 04 · CONTACT ===================== -->
+  <section class="contact" id="contact">
+
+    <div class="contact__billboard">
+      <h2 class="contact__big">
+        <span class="contact__big-line">LET'S</span>
+        <span class="contact__big-line contact__big-line--hollow">TALK</span>
+      </h2>
+      <a href="mailto:hello@alexmorgan.dev" class="contact__email-link" id="emailReveal">
+        <span class="contact__email-text">hello@alexmorgan.dev</span>
+        <span class="contact__email-arrow">↗</span>
+      </a>
+    </div>
+
+    <!-- Form + info row -->
+    <div class="contact__body">
+      <!-- Quick info column -->
+      <div class="contact__info">
+        <div class="contact__info-item">
+          <span class="contact__info-label">Email</span>
+          <a href="mailto:hello@alexmorgan.dev">hello@alexmorgan.dev</a>
+        </div>
+        <div class="contact__info-item">
+          <span class="contact__info-label">Phone</span>
+          <a href="tel:+491234567890">+49 123 456 7890</a>
+        </div>
+        <div class="contact__info-item">
+          <span class="contact__info-label">Location</span>
+          <span>Berlin, Germany</span>
+        </div>
+        <div class="contact__info-item">
+          <span class="contact__info-label">Status</span>
+          <span class="contact__avail"><span class="nav__status-dot"></span> Available now</span>
+        </div>
+        <div class="contact__socials">
+          <a href="#" class="contact__social" aria-label="LinkedIn">Li</a>
+          <a href="#" class="contact__social" aria-label="Dribbble">Dr</a>
+          <a href="#" class="contact__social" aria-label="GitHub">Gh</a>
+          <a href="#" class="contact__social" aria-label="Twitter">Tw</a>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="cf-row">
+          <div class="cf-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+            <span class="cf-error" id="nameError"></span>
+          </div>
+          <div class="cf-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+            <span class="cf-error" id="emailError"></span>
+          </div>
+        </div>
+        <div class="cf-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="What's this about?" />
+        </div>
+        <div class="cf-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+          <span class="cf-error" id="messageError"></span>
+        </div>
+        <button type="submit" class="cta-btn cta-btn--accent cf-submit">
+          <span class="btn-text">Send Message</span>
+          <span>→</span>
+        </button>
+        <div class="cf-success" id="formSuccess">Message sent! I'll get back to you within 2 hours.</div>
+      </form>
+    </div>
+
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <span class="footer__logo">AM<span class="accent">.</span></span>
+      <span class="footer__copy">© 2026 Alex Morgan — Berlin</span>
+      <a href="#home" class="footer__top" aria-label="Back to top">↑ Top</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+
+  <!-- ===================== PROJECT MODAL ===================== -->
+  <div class="pmodal" id="pmodal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pmodalTitle">
+    <div class="pmodal__overlay" id="pmodalOverlay"></div>
+    <div class="pmodal__panel" id="pmodalPanel" tabindex="-1">
+
+      <header class="pmodal__header">
+        <button class="pmodal__close" id="pmodalClose" aria-label="Close project">
+          <span class="pmodal__close-icon" aria-hidden="true"></span>
+        </button>
+        <span class="pmodal__num" id="pmodalNum" aria-hidden="true">01</span>
+      </header>
+
+      <div class="pmodal__preview" id="pmodalPreview" aria-hidden="true"></div>
+
+      <div class="pmodal__content">
+        <div class="pmodal__top">
+          <div class="pmodal__tags">
+            <span class="wcard__cat" id="pmodalCat"></span>
+            <div class="wcard__pills" id="pmodalPills"></div>
+          </div>
+          <div class="pmodal__meta-row" id="pmodalMeta"></div>
+        </div>
+
+        <h2 class="pmodal__title" id="pmodalTitle"></h2>
+
+        <div class="pmodal__sections">
+          <div class="pmodal__section">
+            <h4 class="pmodal__section-label">The Brief</h4>
+            <p class="pmodal__text" id="pmodalDesc"></p>
+          </div>
+          <div class="pmodal__section">
+            <h4 class="pmodal__section-label">The Challenge</h4>
+            <p class="pmodal__text" id="pmodalChallenge"></p>
+          </div>
+          <div class="pmodal__section pmodal__section--full">
+            <h4 class="pmodal__section-label">Outcomes</h4>
+            <div class="wcard__results" id="pmodalResults"></div>
+          </div>
+        </div>
+
+        <a href="#" class="pmodal__cta" id="pmodalCta" target="_blank" rel="noopener">
+          View live project <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
